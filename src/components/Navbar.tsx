@@ -6,14 +6,7 @@ export function Navbar() {
   const { scrollToSection, scrollY } = useScroll();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const navLinks = [
-    { label: 'Heritage', index: 2 },
-    { label: 'Tayabo', index: 3 },
-    { label: 'Festivals', index: 4 },
-    { label: 'Gallery', index: 5 },
-    { label: 'City Map', index: 6 },
-    { label: 'Visit', index: 7 },
-  ];
+  const navTabs = ['Visit', 'Shop', 'City Map', 'Events', 'Awards'];
 
   const handleNavClick = (index: number) => {
     scrollToSection(index);
@@ -57,13 +50,13 @@ export function Navbar() {
 
         {/* Desktop Navigation Links */}
         <nav className="hidden md:flex items-center gap-1 bg-white/5 border border-white/10 rounded-full px-3 py-1.5 backdrop-blur-md shadow-lg">
-          {navLinks.map((link) => (
+          {navTabs.map((tab) => (
             <button
-              key={link.label}
-              onClick={() => handleNavClick(link.index)}
+              key={tab}
+              type="button"
               className="px-3.5 py-1.5 rounded-full text-xs font-mono text-tree-white/75 hover:text-white hover:bg-white/10 transition-all tracking-wider uppercase font-medium"
             >
-              {link.label}
+              {tab}
             </button>
           ))}
         </nav>
@@ -93,13 +86,14 @@ export function Navbar() {
       {mobileMenuOpen && (
         <div className="md:hidden bg-[#0a0f1d]/98 border-b border-white/10 px-6 py-6 backdrop-blur-2xl shadow-2xl animate-fadeIn">
           <div className="space-y-2">
-            {navLinks.map((link) => (
+            {navTabs.map((tab) => (
               <button
-                key={link.label}
-                onClick={() => handleNavClick(link.index)}
+                key={tab}
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
                 className="w-full text-left px-4 py-3 rounded-xl text-sm font-mono text-tree-white/80 hover:text-white hover:bg-white/5 transition-colors flex items-center justify-between border border-transparent hover:border-white/5"
               >
-                <span>{link.label}</span>
+                <span>{tab}</span>
                 <ArrowUpRight size={14} className="text-amber-400" />
               </button>
             ))}
