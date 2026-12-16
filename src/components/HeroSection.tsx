@@ -28,7 +28,7 @@ export function HeroSection() {
 
       {/* Top Location Kicker */}
       <div 
-        className="absolute top-12 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md will-change-transform"
+        className="absolute top-[72px] sm:top-[78px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md will-change-transform whitespace-nowrap"
         style={{
           opacity: Math.max(0, 1 - scrollY / (viewportHeight * 0.4))
         }}
@@ -41,16 +41,16 @@ export function HeroSection() {
 
       {/* Massive Monumental City Title */}
       <div
-        className="relative z-10 w-full flex flex-col justify-center items-center pointer-events-none will-change-transform"
+        className="relative z-10 w-full -mt-12 sm:-mt-16 flex flex-col justify-center items-center pointer-events-none will-change-transform"
         style={{
           transform: `translate3d(0, ${textY}px, 0)`,
           opacity
         }}>
         
-        <h1 className="text-[19vw] lg:text-[21vw] leading-none font-serif text-tree-white tracking-tighter mix-blend-overlay opacity-90 text-center select-none">
+        <h1 className="text-[19vw] lg:text-[21vw] leading-none font-serif text-tree-white tracking-tighter mix-blend-overlay opacity-90 text-center select-none mb-2 sm:mb-3">
           SAN JOSE
         </h1>
-        <div className="text-xs sm:text-sm md:text-base font-mono uppercase tracking-[0.4em] text-amber-400/90 -mt-2 sm:-mt-4">
+        <div className="text-xs sm:text-sm md:text-base font-mono uppercase tracking-[0.4em] text-amber-400/90 mt-2 sm:mt-3">
           The Golden Grain City
         </div>
       </div>
