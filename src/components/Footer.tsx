@@ -14,7 +14,7 @@ export function Footer() {
   const { scrollToSection } = useScroll();
 
   return (
-    <footer className="relative w-full bg-[#05070c] text-tree-white border-t border-white/10 pt-20 pb-12 px-6 sm:px-12 lg:px-20 overflow-hidden">
+    <footer className="relative w-full bg-[#05070c] text-tree-white border-t border-white/10 pt-12 pb-8 px-6 sm:px-12 lg:px-20 overflow-hidden">
       {/* Background ambient lighting */}
       <div className="absolute top-0 left-1/3 w-[600px] h-[300px] bg-amber-950/10 blur-[130px] pointer-events-none rounded-full" />
       <div className="absolute bottom-0 right-1/4 w-[500px] h-[300px] bg-emerald-950/15 blur-[140px] pointer-events-none rounded-full" />
@@ -22,7 +22,7 @@ export function Footer() {
       <div className="relative z-10 max-w-7xl mx-auto">
         
         {/* Top Header Row: Seal, Identity, and Back to Top */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-14 border-b border-white/10">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-white/10">
           <div className="flex items-center gap-4">
             <img 
               src="/assets/attractions/san_jose_seal.png" 
@@ -43,19 +43,10 @@ export function Footer() {
               </p>
             </div>
           </div>
-
-          {/* Interactive Back to Top Button */}
-          <button
-            onClick={() => scrollToSection(0)}
-            className="flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-white/5 hover:bg-white/15 text-tree-white/90 hover:text-white border border-white/10 hover:border-amber-400/50 transition-all duration-300 font-mono text-xs tracking-wider uppercase backdrop-blur-md self-start md:self-auto group shadow-lg"
-          >
-            <span>Back to Summit</span>
-            <ArrowUp size={15} className="group-hover:-translate-y-1 text-amber-400 transition-transform" />
-          </button>
         </div>
 
         {/* 4-Column Navigation & Information Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 py-14 border-b border-white/10 text-xs font-sans">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 py-8 border-b border-white/10 text-xs font-sans">
           
           {/* Col 1: About the City */}
           <div>
@@ -163,15 +154,23 @@ export function Footer() {
 
         </div>
 
-        {/* Bottom Bar: Copyright & Live Status */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-tree-white/50">
+        {/* Bottom Bar: Copyright, Live Status & Back to Summit */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-tree-white/50">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span>Official Portal of the City Tourism Office of San Jose, Nueva Ecija</span>
           </div>
 
-          <div className="text-center sm:text-right">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-3">
             <span>© 2026 City Government of San Jose. Mabuhay ang Lungsod ng San Jose!</span>
+            <button
+              type="button"
+              onClick={() => scrollToSection(0)}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-tree-white/60 hover:text-white border border-white/10 hover:border-amber-400/40 transition-all duration-200 text-xs font-mono group cursor-pointer shrink-0"
+            >
+              <span>Back to Summit</span>
+              <ArrowUp size={13} className="group-hover:-translate-y-0.5 text-amber-400 transition-transform" />
+            </button>
           </div>
         </div>
 

@@ -26,19 +26,6 @@ export function HeroSection() {
         <div className="absolute inset-0 bg-gradient-to-b from-tree-black/60 via-tree-black/45 to-tree-black/80 mix-blend-multiply"></div>
       </div>
 
-      {/* Top Location Kicker */}
-      <div 
-        className="absolute top-[72px] sm:top-[78px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md will-change-transform whitespace-nowrap"
-        style={{
-          opacity: Math.max(0, 1 - scrollY / (viewportHeight * 0.4))
-        }}
-      >
-        <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-        <span className="text-[11px] font-mono tracking-[0.25em] text-tree-white/90 uppercase font-semibold">
-          Nueva Ecija, Philippines · 15.79° N, 120.99° E
-        </span>
-      </div>
-
       {/* Massive Monumental City Title */}
       <div
         className="relative z-10 w-full -mt-12 sm:-mt-16 flex flex-col justify-center items-center pointer-events-none will-change-transform"

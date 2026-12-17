@@ -10,15 +10,18 @@ export function MomentumScroll({ children }: MomentumScrollProps) {
   const targetScrollY = useRef(0);
   const currentScrollY = useRef(0);
   const [viewportHeight, setViewportHeight] = useState(0);
+  const [totalHeight, setTotalHeight] = useState(0);
   const contentHeight = useRef(0);
   const requestRef = useRef<number>();
+
   useEffect(() => {
     setViewportHeight(window.innerHeight);
     const updateSize = () => {
       setViewportHeight(window.innerHeight);
       if (contentRef.current) {
-        contentHeight.current =
-        contentRef.current.getBoundingClientRect().height;
+        const height = contentRef.current.getBoundingClientRect().height;
+        contentHeight.current = height;
+        setTotalHeight(height);
       }
     };
     // Initial size check
@@ -37,50 +40,17 @@ export function MomentumScroll({ children }: MomentumScrollProps) {
       }
     };
   }, []);
+
   useEffect(() => {
-    const handleWheel = (e: WheelEvent) => {
-      e.preventDefault();
-      const maxScroll = Math.max(0, contentHeight.current - viewportHeight);
-      // Adjust scroll speed multiplier if needed
-      targetScrollY.current += e.deltaY;
-      // Clamp target scroll
-      targetScrollY.current = Math.max(
-        0,
-        Math.min(targetScrollY.current, maxScroll)
-      );
+    const handleNativeScroll = () => {
+      targetScrollY.current = window.scrollY;
     };
-    // Touch support
-    let touchStartY = 0;
-    const handleTouchStart = (e: TouchEvent) => {
-      touchStartY = e.touches[0].clientY;
-    };
-    const handleTouchMove = (e: TouchEvent) => {
-      e.preventDefault();
-      const touchY = e.touches[0].clientY;
-      const deltaY = touchStartY - touchY;
-      touchStartY = touchY;
-      const maxScroll = Math.max(0, contentHeight.current - viewportHeight);
-      targetScrollY.current += deltaY * 2; // Touch multiplier
-      targetScrollY.current = Math.max(
-        0,
-        Math.min(targetScrollY.current, maxScroll)
-      );
-    };
-    window.addEventListener('wheel', handleWheel, {
-      passive: false
-    });
-    window.addEventListener('touchstart', handleTouchStart, {
-      passive: false
-    });
-    window.addEventListener('touchmove', handleTouchMove, {
-      passive: false
-    });
+    window.addEventListener('scroll', handleNativeScroll, { passive: true });
     return () => {
-      window.removeEventListener('wheel', handleWheel);
-      window.removeEventListener('touchstart', handleTouchStart);
-      window.removeEventListener('touchmove', handleTouchMove);
+      window.removeEventListener('scroll', handleNativeScroll);
     };
-  }, [viewportHeight]);
+  }, []);
+
   useEffect(() => {
     const lerp = (start: number, end: number, factor: number) => {
       return start + (end - start) * factor;
@@ -90,8 +60,11 @@ export function MomentumScroll({ children }: MomentumScrollProps) {
       currentScrollY.current = lerp(
         currentScrollY.current,
         targetScrollY.current,
-        0.08
+        0.1
       );
+      if (Math.abs(targetScrollY.current - currentScrollY.current) < 0.1) {
+        currentScrollY.current = targetScrollY.current;
+      }
       // Update state for context (throttled slightly by rAF)
       setScrollY(currentScrollY.current);
       if (contentRef.current) {
@@ -109,7 +82,8 @@ export function MomentumScroll({ children }: MomentumScrollProps) {
 
   const scrollToOffset = (offset: number) => {
     const maxScroll = Math.max(0, contentHeight.current - viewportHeight);
-    targetScrollY.current = Math.max(0, Math.min(offset, maxScroll));
+    const clamped = Math.max(0, Math.min(offset, maxScroll));
+    window.scrollTo({ top: clamped, behavior: 'smooth' });
   };
 
   const scrollToSection = (index: number) => {
@@ -126,15 +100,14 @@ export function MomentumScroll({ children }: MomentumScrollProps) {
         scrollToSection
       }}>
       
-      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        {/* This div just provides a background if needed, but we set it on body */}
-      </div>
+      {/* Spacer so native browser scrollbar matches exact content height */}
+      <div style={{ height: totalHeight ? `${totalHeight}px` : '100vh' }} aria-hidden="true" />
 
       <Navbar />
 
       <div
         ref={contentRef}
-        className="w-full will-change-transform"
+        className="fixed top-0 left-0 right-0 w-full will-change-transform"
         style={{
           backfaceVisibility: 'hidden'
         }}>
